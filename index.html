@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records Management - AVL Tree</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Student Records Management System</h1>
+            <p class="subtitle">Powered by AVL Tree Data Structure</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="card input-section">
+                <h2>Add Student Record</h2>
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentId">Student ID:</label>
+                        <input type="number" id="studentId" required placeholder="Enter unique ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentName">Name:</label>
+                        <input type="text" id="studentName" required placeholder="Enter student name">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentGrade">Grade/CGPA:</label>
+                        <input type="number" id="studentGrade" step="0.01" required placeholder="0.00 - 10.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentDept">Department:</label>
+                        <input type="text" id="studentDept" required placeholder="e.g., Computer Science">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Student</button>
+                </form>
+            </div>
+
+            <!-- Search and Delete Section -->
+            <div class="card operations-section">
+                <h2>Operations</h2>
+                <div class="operation-group">
+                    <input type="number" id="searchId" placeholder="Enter Student ID to search/delete">
+                    <div class="btn-group">
+                        <button onclick="searchStudent()" class="btn btn-info">Search</button>
+                        <button onclick="deleteStudent()" class="btn btn-danger">Delete</button>
+                    </div>
+                </div>
+                
+                <div class="traversal-buttons">
+                    <h3>Tree Traversals</h3>
+                    <button onclick="displayInOrder()" class="btn btn-secondary">In-Order</button>
+                    <button onclick="displayPreOrder()" class="btn btn-secondary">Pre-Order</button>
+                    <button onclick="displayPostOrder()" class="btn btn-secondary">Post-Order</button>
+                    <button onclick="displayLevelOrder()" class="btn btn-secondary">Level-Order</button>
+                </div>
+            </div>
+
+            <!-- Display Section -->
+            <div class="card display-section">
+                <h2>Student Records</h2>
+                <div id="output" class="output-area">
+                    <p class="placeholder">No records to display. Add students to get started!</p>
+                </div>
+            </div>
+
+            <!-- Tree Stats Section -->
+            <div class="card stats-section">
+                <h2>AVL Tree Statistics</h2>
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Students:</span>
+                        <span class="stat-value" id="totalNodes">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Tree Height:</span>
+                        <span class="stat-value" id="treeHeight">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Balance Factor (Root):</span>
+                        <span class="stat-value" id="balanceFactor">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Rotations Performed:</span>
+                        <span class="stat-value" id="rotationCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization Section -->
+            <div class="card visualization-section">
+                <h2>Tree Visualization</h2>
+                <div id="treeVisualization" class="tree-visual">
+                    <p class="placeholder">Tree structure will appear here</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Toast -->
+        <div id="messageToast" class="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
